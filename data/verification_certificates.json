@@ -1,0 +1,154 @@
+{
+  "weyl_and_characters": {
+    "even_moments_0_to_16": {
+      "0": "1",
+      "2": "1/4",
+      "4": "1/8",
+      "6": "5/64",
+      "8": "7/128",
+      "10": "21/512",
+      "12": "33/1024",
+      "14": "429/16384",
+      "16": "715/32768"
+    },
+    "chebyshev_orthonormality_0_to_8": true,
+    "endpoint_safety_verified_0_to_8": true
+  },
+  "orbital_integral": {
+    "rail_moments_0_to_7": {
+      "0": "1",
+      "1": "1/2",
+      "2": "1/3",
+      "3": "1/4",
+      "4": "1/5",
+      "5": "1/6",
+      "6": "1/7",
+      "7": "1/8"
+    },
+    "orbital_chebyshev_polynomial_orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "su2_matrix_conjugation_trace_verified": true
+  },
+  "heat_kernel_and_wilson": {
+    "cutoff_N": 6,
+    "partition_function_Z": "1",
+    "wilson_expectations": {
+      "0": "1",
+      "1": "exp(-3*t/4)",
+      "2": "exp(-2*t)",
+      "3": "exp(-15*t/4)",
+      "4": "exp(-6*t)",
+      "5": "exp(-35*t/4)",
+      "6": "exp(-12*t)"
+    },
+    "semigroup_modes_verified": true,
+    "casimir_tail_excess_identity": "k**2"
+  },
+  "combinatorial_disks": {
+    "certified_disks": [
+      {
+        "name": "triangle_3_3_1",
+        "V": 3,
+        "E": 3,
+        "F": 1,
+        "euler_disk": 1,
+        "num_dual_spanning_trees": 1,
+        "num_ext_nonbridge_edges": 3,
+        "num_ext_bridges": 0,
+        "bridges_disconnect_primal": true,
+        "tree_cotree_pairs_all_valid": 3
+      },
+      {
+        "name": "three_spoke_k3_4_6_3",
+        "V": 4,
+        "E": 6,
+        "F": 3,
+        "euler_disk": 1,
+        "num_dual_spanning_trees": 3,
+        "num_ext_nonbridge_edges": 3,
+        "num_ext_bridges": 0,
+        "bridges_disconnect_primal": true,
+        "tree_cotree_pairs_all_valid": 9
+      },
+      {
+        "name": "four_spoke_c4_5_8_4",
+        "V": 5,
+        "E": 8,
+        "F": 4,
+        "euler_disk": 1,
+        "num_dual_spanning_trees": 4,
+        "num_ext_nonbridge_edges": 4,
+        "num_ext_bridges": 0,
+        "bridges_disconnect_primal": true,
+        "tree_cotree_pairs_all_valid": 16
+      },
+      {
+        "name": "square_grid_2x2_9_12_4",
+        "V": 9,
+        "E": 12,
+        "F": 4,
+        "euler_disk": 1,
+        "num_dual_spanning_trees": 4,
+        "num_ext_nonbridge_edges": 8,
+        "num_ext_bridges": 0,
+        "bridges_disconnect_primal": true,
+        "tree_cotree_pairs_all_valid": 32
+      },
+      {
+        "name": "five_face_bicircular_6_10_5",
+        "V": 6,
+        "E": 10,
+        "F": 5,
+        "euler_disk": 1,
+        "num_dual_spanning_trees": 4,
+        "num_ext_nonbridge_edges": 5,
+        "num_ext_bridges": 0,
+        "bridges_disconnect_primal": true,
+        "tree_cotree_pairs_all_valid": 20
+      }
+    ],
+    "counterexample_torus": {
+      "name": "counterexample_torus_1_2_1",
+      "V": 1,
+      "E": 2,
+      "F_tot": 1,
+      "euler_closed": 0,
+      "cycles": [
+        [
+          0,
+          3,
+          1,
+          2
+        ]
+      ]
+    },
+    "counterexample_bridge": {
+      "name": "counterexample_bridge_4_4_1",
+      "V": 4,
+      "E": 4,
+      "F": 1,
+      "euler_disk": 1,
+      "num_dual_spanning_trees": 1,
+      "num_ext_nonbridge_edges": 3,
+      "num_ext_bridges": 1,
+      "bridges_disconnect_primal": true,
+      "tree_cotree_pairs_all_valid": 3
+    }
+  },
+  "finite_group_and_symbolic_chart": {
+    "q8_triangle_512_configs_Z_eq_1": true,
+    "q8_triangle_E_W4_eq_w4": true,
+    "q8_triangle_all_8_fibres_exact": true,
+    "three_spoke_symbolic_H_bdry_eq_g": "g",
+    "three_spoke_symbolic_faces_exact": true
+  }
+}

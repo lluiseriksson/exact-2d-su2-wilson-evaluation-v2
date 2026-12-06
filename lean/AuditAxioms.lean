@@ -1,0 +1,23 @@
+import SU2ExactDisk
+
+#print axioms SU2ExactDisk.walkHol_gaugeAct
+#print axioms SU2ExactDisk.closedWalkHol_gaugeAct
+#print axioms SU2ExactDisk.closedWalkHol_gaugeAct_rooted
+#print axioms SU2ExactDisk.DiskTriPartition.potFromU_chartPhi
+#print axioms SU2ExactDisk.DiskTriPartition.chartPhiInv_chartPhi
+#print axioms SU2ExactDisk.DiskTriPartition.chartPhi_chartPhiInv
+#print axioms SU2ExactDisk.DiskTriPartition.chartPhi_boundary_holonomy
+#print axioms SU2ExactDisk.DiskTriPartition.chartPhi_boundary_holonomy_rooted
+#print axioms SU2ExactDisk.DiskTriPartition.chartPhi_face_holonomy_conjugate
+#print axioms SU2ExactDisk.CombMap.bridge_same_face
+#print axioms SU2ExactDisk.CombMap.distinct_faces_not_bridge
+#print axioms SU2ExactDisk.chebU_at_one
+#print axioms SU2ExactDisk.chebU_at_neg_one
+#print axioms SU2ExactDisk.chebU_clebsch_gordan
+#print axioms SU2ExactDisk.heat_kernel_mode_semigroup
+#print axioms SU2ExactDisk.schedule_area_invariant
+#print axioms SU2ExactDisk.evalSchedule_eq_heatKernel
+#print axioms SU2ExactDisk.triangle_disk_certified
+#print axioms SU2ExactDisk.three_spoke_k3_disk_certified
+#print axioms SU2ExactDisk.four_spoke_c4_disk_certified
+#print axioms SU2ExactDisk.sharpness_counterexamples_certified

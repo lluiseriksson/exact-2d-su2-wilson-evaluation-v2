@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.olean
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+.pytest_cache/

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "A Machine-Checked Exact Evaluation of the Two-Dimensional SU(2) Heat-Kernel Lattice Model on Certified Finite Combinatorial Disk Cellulations: From Haar Measure to Original-Edge Boundary Expectations"
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite the canonical AIRR record."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/"
+    description: "Canonical AIRR record (ARR-2026-2PB36YR0B89WSB71, v2)"
+repository-code: "https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2"
+url: "https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/"
+version: "v1.0.0"
+date-released: "2026-12-06"
+license: MIT
+keywords:
+  - two-dimensional Yang-Mills theory
+  - SU(2) heat kernel
+  - lattice gauge theory
+  - Wilson loop
+  - combinatorial maps
+  - tree-cotree duality
+  - Lean 4
