@@ -201,21 +201,26 @@ def verify_heat_kernel_and_wilson() -> dict:
     }
 
 
-def _face_cycles(alpha: list[int], sigma: list[int]) -> list[list[int]]:
-    H = len(alpha)
-    phi = [sigma[alpha[h]] for h in range(H)]
-    seen = [False] * H
+def _perm_cycles(perm: list[int]) -> list[list[int]]:
+    n = len(perm)
+    seen = [False] * n
     cycles = []
-    for h in range(H):
+    for h in range(n):
         if not seen[h]:
             cyc = []
             cur = h
             while not seen[cur]:
                 seen[cur] = True
                 cyc.append(cur)
-                cur = phi[cur]
+                cur = perm[cur]
             cycles.append(cyc)
     return cycles
+
+
+def _face_cycles(alpha: list[int], sigma: list[int]) -> list[list[int]]:
+    H = len(alpha)
+    phi = [sigma[alpha[h]] for h in range(H)]
+    return _perm_cycles(phi)
 
 
 def _is_connected(V: int, edges: list[tuple[int, int]]) -> bool:
@@ -252,12 +257,15 @@ def audit_combinatorial_map(
     for u, v in edges:
         src.extend([u, v])
 
-    # Verify rotation system axioms
+    # Verify rotation system axioms including exact vertex-orbit bijection H/<sigma> <-> V
     assert len(sigma) == H
     assert sorted(sigma) == list(range(H))
     for h in range(H):
         assert alpha[alpha[h]] == h and alpha[h] != h
         assert src[sigma[h]] == src[h]
+    sigma_cycles = _perm_cycles(sigma)
+    sigma_vertices = [src[cyc[0]] for cyc in sigma_cycles]
+    vertex_orbit_bijection = (len(sigma_cycles) == V and len(set(sigma_vertices)) == V)
 
     cycles = _face_cycles(alpha, sigma)
     F_tot = len(cycles)
@@ -269,9 +277,15 @@ def audit_combinatorial_map(
             "V": V,
             "E": E,
             "F_tot": F_tot,
+            "num_sigma_orbits": len(sigma_cycles),
+            "vertex_orbit_bijection": vertex_orbit_bijection,
             "euler_closed": euler_closed,
             "cycles": cycles,
         }
+
+    assert vertex_orbit_bijection, (
+        f"{name}: failed vertex-orbit bijection (|H/<sigma>|={len(sigma_cycles)} != V={V})"
+    )
 
     # Separate exterior cycle and bounded faces
     ext_idx = next(i for i, cyc in enumerate(cycles) if exterior_cycle_member in cyc)
@@ -475,10 +489,24 @@ def verify_combinatorial_disks() -> dict:
     )
     assert bridge["num_ext_bridges"] == 1 and bridge["bridges_disconnect_primal"]
 
+    # 8. Sharpness counterexample C: Pinched 4-edge non-bijective-vertex-orbit map (H=8, V=3, E=4)
+    pinched = audit_combinatorial_map(
+        "counterexample_pinched_3_4_2",
+        V=3,
+        edges=[(0, 1), (1, 2), (2, 0), (0, 1)],
+        sigma=[5, 2, 1, 4, 3, 0, 6, 7],
+        expected_F_bounded=2,
+        exterior_cycle_member=6,
+        expect_disk=False,
+    )
+    assert pinched["num_sigma_orbits"] == 5 and not pinched["vertex_orbit_bijection"]
+    assert pinched["euler_closed"] == 2  # V - E + F_tot = 3 - 4 + 3 = 2 despite 5 sigma-orbits!
+
     return {
         "certified_disks": results,
         "counterexample_torus": torus,
         "counterexample_bridge": bridge,
+        "counterexample_pinched": pinched,
     }
 
 

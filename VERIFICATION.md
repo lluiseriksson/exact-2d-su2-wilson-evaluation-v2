@@ -1,6 +1,6 @@
 # Verification Report — ARR-2026-2PB36YR0B89WSB71 (v2)
 
-- **Repository:** `https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2` (`v1.0.0`)
+- **Repository:** `https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2` (`v1.0.1`)
 - **Canonical AIRR Page:** `https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/`
 
 ## 1. Standalone Zero-Mathlib Lean 4.36.0 Formalization
@@ -39,7 +39,7 @@ Audited theorems (21):
 ## 2. AST-Audited Zero-Float Exact Python/SymPy Suite
 
 - `src/ast_zero_float_audit.py` verifies `src/exact_verify.py` contains 0 float literals, 0 `float`/`complex`/`evalf`/`round` calls, and 0 floating-point library imports.
-- `src/exact_verify.py` certifies exact semicircle moments through order 16, Chebyshev orthonormality and endpoint safety through degree 8, exact $\mathrm{SU}(2)$ conjugation trace and orbital Chebyshev integrals through order 8, truncated $N=6$ heat-kernel normalization $Z = 1$ and Wilson mode extraction, non-asymptotic Casimir tail excess identity, all 80 dual-tree $\times$ exterior-edge tri-partitions across 5 certified combinatorial disks (`(3,3,1)`, `(4,6,3)`, `(5,8,4)`, `(9,12,4)`, `(6,10,5)`), two sharpness counterexamples (genus-1 torus `(1,2,1)` and dangling exterior bridge `(4,4,1)`), exact 512-configuration brute-force $Q_8$ unreduced evaluation, and symbolic non-commuting 6-edge 3-spoke gauge cancellation, outputting `data/verification_certificates.json`.
+- `src/exact_verify.py` certifies exact semicircle moments through order 16, Chebyshev orthonormality and endpoint safety through degree 8, exact $\mathrm{SU}(2)$ conjugation trace and orbital Chebyshev integrals through order 8, truncated $N=6$ heat-kernel normalization $Z = 1$ and Wilson mode extraction, non-asymptotic Casimir tail excess identity, exact vertex-orbit bijection $H/\langle\sigma\rangle \simeq V$ and all 80 dual-tree $\times$ exterior-edge tri-partitions across 5 certified combinatorial disks (`(3,3,1)`, `(4,6,3)`, `(5,8,4)`, `(9,12,4)`, `(6,10,5)`), three sharpness counterexamples (genus-1 torus `(1,2,1)`, dangling exterior bridge `(4,4,1)`, and 4-edge pinched non-bijective-orbit map `(3,4,2)`), exact 512-configuration brute-force $Q_8$ unreduced evaluation, and symbolic non-commuting 6-edge 3-spoke gauge cancellation, outputting `data/verification_certificates.json`.
 - `pytest -W error -v` executes 6/6 passing tests.
 
 ## 3. Analytic Proof Boundary

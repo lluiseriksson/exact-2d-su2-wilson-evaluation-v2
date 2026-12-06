@@ -46,7 +46,7 @@
 \newcommand{\Kgraph}{\mathcal{K}_3}
 \newcommand{\Ugf}{U^{\mathrm{gf}}}
 \newcommand{\Hbdry}{H_{\partial}}
-\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\code}[1]{{\textup{\small\nolinkurl{#1}}}}
 
 \title{\textbf{A Machine-Checked Exact Evaluation of the Two-Dimensional $\mathrm{SU}(2)$ Heat-Kernel Lattice Model on Certified Finite Combinatorial Disk Cellulations:\\
 From Haar Measure to Original-Edge Boundary Expectations}}
@@ -55,7 +55,7 @@ From Haar Measure to Original-Edge Boundary Expectations}}
 \small Independent Researcher, \"Ostersund, Sweden\\[-1pt]
 \small \texttt{editor@airr.science}\\[3pt]
 \small Canonical AIRR Record: \href{https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/}{\texttt{ARR-2026-2PB36YR0B89WSB71}} (v2)\\[-1pt]
-\small Code \& Verification: \href{https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2}{\texttt{github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2}} (\texttt{v1.0.0})}
+\small Code \& Verification: \href{https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2}{\texttt{github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2}} (\texttt{v1.0.1})}
 
 \date{6 December 2026}
 
@@ -63,7 +63,7 @@ From Haar Measure to Original-Edge Boundary Expectations}}
 \maketitle
 
 \begin{abstract}
-We present a self-contained analytical and machine-checked exact evaluation of the two-dimensional $\SU$ heat-kernel lattice gauge model on certified finite combinatorial disk cellulations. Starting directly from the unreduced original-edge configuration space $\SU^E$ equipped with normalized product Haar measure $d\mu_E$, we define the physical partition function $Z_P$ and exterior-boundary expectation functional $\Eop_P[\cdot]$, specify certified finite disk cellulations explicitly as orientable combinatorial rotation systems $(H, V, \alpha, \sigma, \mathrm{src})$ with Euler disk relation $V - E + F = 1$, and prove a purely combinatorial, topology-free Bridge-Same-Face Lemma showing that any edge separating two distinct face cycles is non-bridging. By induction on the number of bounded faces $F$, the complement $T := E \setminus (S \sqcup \{e_\partial\})$ of any dual spanning tree $S = T_{\mathrm{int}}^*$ and any non-bridge exterior edge $e_\partial$ is a primal spanning tree of size $|T| = V - 1$, yielding an exact tri-partition $E = T \sqcup S \sqcup \{e_\partial\}$. Using this tri-partition, we construct an explicit bijective, product-Haar-preserving gauge-fixing chart $\Phi_{B_P}\colon \SU^{V\setminus\{r\}} \times \SU^S \times \SU \xrightarrow{\sim} \SU^E$ with explicit recursive inverse $\Phi_{B_P}^{-1}$ satisfying $H_\partial(\Phi_{B_P}(q,x,g)) = q_{v_0}^{-1} g q_{v_0}$ for arbitrary tree root $r$ and literal equality $H_\partial(\Phi_{B_P}(q,x,g)) = g$ when $r = v_0$. Combining this chart with an elementary endpoint-safe proof of the $\SU$ Weyl semicircle law, all-order Chebyshev orbital integral, translated character convolution, non-asymptotic Casimir tail majorant, and dominated-convergence Migdal merge proves directly on the original-edge space $\SU^E$ that $A_P(g) = K_{\sum_f t_f}(g)$, $Z_P = 1$, and $\Eop_P[W_n(H_\partial)] = \exp\!\big(-n(n+2)\sum_f t_f / 4\big)$ for every irreducible label $n \in \N$, independently of all tree, chart, and schedule choices. All combinatorial, group-theoretic, chart-bijection, Chebyshev-algebra, schedule-invariance, nonvacuity-witness, and sharpness-counterexample theorems are mechanized in standalone zero-Mathlib Lean~4.36.0 (21 kernel-audited theorems, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 0 custom axioms, 0 warnings), complemented by an AST-audited zero-float SymPy verification suite (6/6 passing \texttt{pytest} tests). The classical analytic solution is not claimed as new; the contribution is a gap-free, publicly reproducible end-to-end derivation and mechanization connecting explicit combinatorial rotation systems and original-edge $\SU^E$ expectations without hidden planarity or Jacobian assumptions.
+We present a self-contained analytical and partially machine-checked exact evaluation of the two-dimensional $\SU$ heat-kernel lattice gauge model on certified finite combinatorial disk cellulations. Starting directly from the unreduced original-edge configuration space $\SU^E$ equipped with normalized product Haar measure $d\mu_E$, we define the physical partition function $Z_P$ and exterior-boundary expectation functional $\Eop_P[\cdot]$, specify certified finite disk cellulations explicitly as orientable combinatorial rotation systems $(H, V, \alpha, \sigma, \mathrm{src})$ with exact vertex-orbit bijection $H/\langle\sigma\rangle \simeq V$ and Euler disk relation $V - E + F = 1$, and prove a purely combinatorial, topology-free Bridge-Same-Face Lemma showing that any edge separating two distinct face cycles is non-bridging. By ribbon-edge-deletion induction on the number of bounded faces $F$, the complement $T := E \setminus (S \sqcup \{e_\partial\})$ of any dual spanning tree $S = T_{\mathrm{int}}^*$ and any non-bridge exterior edge $e_\partial$ is a primal spanning tree of size $|T| = V - 1$, yielding an exact tri-partition $E = T \sqcup S \sqcup \{e_\partial\}$. Using this tri-partition, we construct an explicit bijective, product-Haar-preserving gauge-fixing chart $\Phi_{B_P}\colon \SU^{V\setminus\{r\}} \times \SU^S \times \SU \xrightarrow{\sim} \SU^E$ with explicit recursive inverse $\Phi_{B_P}^{-1}$ satisfying $H_\partial(\Phi_{B_P}(q,x,g)) = \tilde{q}_{v_0}^{-1} g \tilde{q}_{v_0}$ for arbitrary tree root $r$ and literal equality $H_\partial(\Phi_{B_P}(q,x,g)) = g$ when $r = v_0$. Combining this chart with an elementary endpoint-safe proof of the $\SU$ Weyl semicircle law, all-order Chebyshev orbital integral, translated character convolution, non-asymptotic Casimir tail majorant, and dominated-convergence Migdal merge proves directly on the original-edge space $\SU^E$ that $A_P(g) = K_{\sum_f t_f}(g)$, $Z_P = 1$, and $\Eop_P[W_n(H_\partial)] = \exp\!\big(-n(n+2)\sum_f t_f / 4\big)$ for every irreducible label $n \in \N$, independently of all tree, chart, and schedule choices. In standalone zero-Mathlib Lean~4.36.0 (21 kernel-audited declarations, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 0 custom axioms, 0 warnings), we mechanize walk gauge covariance, the explicit chart bijection $\Phi_{B_P}/\Phi_{B_P}^{-1}$ and boundary-holonomy identities, the Bridge-Same-Face Lemma and non-bridge corollary, Chebyshev endpoint and Clebsch--Gordan recursions, mode semigroup algebra, schedule permutation invariance and abstract Migdal induction, three certified disk witnesses, and three sharpness counterexamples; the ribbon-deletion tree--cotree induction (verified exhaustively across 80 dual-tree/exterior-edge pairs), symbolic $\SU$ harmonic identities, and an unreduced $Q_8$ subgroup check are corroborated in an AST-audited zero-float SymPy suite (6/6 passing \texttt{pytest} tests), while continuous Haar integration and dominated convergence are proved analytically in the text. The classical analytic solution is not claimed as new; the contribution is a gap-free, publicly reproducible end-to-end derivation and partial mechanization connecting explicit combinatorial rotation systems and original-edge $\SU^E$ expectations without hidden planarity or Jacobian assumptions.
 \end{abstract}
 
 \noindent\textbf{Keywords:} two-dimensional Yang--Mills theory; $\mathrm{SU}(2)$ heat kernel; lattice gauge theory; Wilson loop; combinatorial maps; tree--cotree duality; gauge fixing; Lean~4.
@@ -89,12 +89,12 @@ where $K_t(g) = \sum_{n=0}^\infty (n+1) e^{-t c_n} \chi_n(g)$ is the $\SU$ heat 
 \label{thm:main}
 Let $P$ be any certified finite combinatorial disk cellulation (Definition~\ref{def:disk_cellulation}). Then:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
-\item \emph{(Tree--cotree tri-partition and explicit chart)} For every spanning tree $S = T_{\mathrm{int}}^*$ of the bounded dual graph and every non-bridge exterior edge $e_\partial \in E_{\mathrm{ext}}$, the complement $T := E \setminus (S \sqcup \{e_\partial\})$ is a spanning tree of the primal graph $(V, E)$ with $|T| = V - 1$. Choosing root $r \in V$, the explicit gauge-fixing chart $\Phi_{B_P}\colon \SU^{V\setminus\{r\}} \times \SU^S \times \SU \to \SU^E$ of Definition~\ref{def:chart} is a measurable bijection with explicit inverse $\Phi_{B_P}^{-1}$ that preserves normalized product Haar measure and satisfies
+\item \emph{(Tree--cotree tri-partition and explicit chart)} For every spanning tree $S = T_{\mathrm{int}}^*$ of the bounded dual graph and every non-bridge exterior edge $e_\partial \in E_{\mathrm{ext}}$ (oriented positively along the exterior cycle $f_{\mathrm{ext}}$, Section~\ref{sec:holonomy}), the complement $T := E \setminus (S \sqcup \{e_\partial\})$ is a spanning tree of the primal graph $(V, E)$ with $|T| = |V| - 1$. Choosing root $r \in V$ and denoting by $\tilde{q}\colon V \to \SU$ the extension of $q \in \SU^{V\setminus\{r\}}$ with $\tilde{q}_r := \id$, the explicit gauge-fixing chart $\Phi_{B_P}\colon \SU^{V\setminus\{r\}} \times \SU^S \times \SU \to \SU^E$ of Definition~\ref{def:chart} is a measurable bijection with explicit inverse $\Phi_{B_P}^{-1}$ that preserves normalized product Haar measure and satisfies
 \begin{equation}
 \label{eq:bdry_hol_thm}
-\Hbdry\!\big(\Phi_{B_P}(q, x, g)\big) = q_{v_0}^{-1}\, g\, q_{v_0},
+\Hbdry\!\big(\Phi_{B_P}(q, x, g)\big) = \tilde{q}_{v_0}^{-1}\, g\, \tilde{q}_{v_0},
 \end{equation}
-with literal equality $\Hbdry(\Phi_{B_P}(q, x, g)) = g$ whenever the tree root coincides with the exterior basepoint ($r = v_0$, where $q_{v_0} = \id$).
+with literal equality $\Hbdry(\Phi_{B_P}(q, x, g)) = g$ whenever the tree root coincides with the exterior basepoint ($r = v_0$, where $\tilde{q}_{v_0} = \id$).
 \item \emph{(Conditioned original-edge amplitude)} For every $g \in \SU$, the conditioned chart integral
 \begin{equation}
 \label{eq:AP_def}
@@ -134,7 +134,7 @@ Tree--cotree duality & Exact tri-partition $E = T \sqcup S \sqcup \{e_\partial\}
 Gauge chart $\Phi_{B_P}$ & Explicit bijection $\Phi_{B_P}, \Phi_{B_P}^{-1}$, walk covariance, $\Hbdry = g$ ($r=v_0$) & Proved + Lean~4.36.0 \\
 Chebyshev algebra & Endpoint safety $U_n(\pm 1)$, Clebsch--Gordan, Casimir semigroup & Proved + Lean~4.36.0 + SymPy \\
 Schedule invariance & Permutation-invariant total area and abstract Migdal induction & Proved + Lean~4.36.0 \\
-Nonvacuity \& sharpness & $(3,3,1)$, $(4,6,3)$ ($\Kgraph$), $(5,8,4)$ ($C_4$); torus \& bridge counterexamples & Proved + Lean~4.36.0 + SymPy \\
+Nonvacuity \& sharpness & $(3,3,1)$, $(4,6,3)$ ($\Kgraph$), $(5,8,4)$ ($C_4$); torus, bridge \& pinched counterexamples & Proved + Lean~4.36.0 + SymPy \\
 $\SU$ Haar analysis & $S^3$ measure, Weyl semicircle, orbital Chebyshev, dominated conv. & Analytic proof + SymPy \\
 $\SU^E$ pushforward & Haar invariance of $\Phi_{B_P}$, $A_P = K_{T_P}$, $Z_P = 1$, $\Eop_P[W_n(\Hbdry)]$ & Analytic proof + $Q_8$/SymPy \\
 \midrule
@@ -156,7 +156,7 @@ A finite \emph{combinatorial map} (or \emph{orientable rotation system}) is a tu
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
 \item a fixed-point-free involution $\alpha\colon H \to H$ ($\alpha(\alpha(h)) = h$ and $\alpha(h) \ne h$ for all $h \in H$), whose orbits $E := H / \langle\alpha\rangle$ are the $|E| = |H|/2$ undirected edges;
 \item a bijection $\sigma\colon H \to H$ (vertex cyclic rotation) with inverse $\sigma^{-1}$;
-\item a source map $\mathrm{src}\colon H \to V$ that is constant on $\sigma$-orbits ($\mathrm{src}(\sigma(h)) = \mathrm{src}(h)$ for all $h \in H$), inducing target $\mathrm{dst}(h) := \mathrm{src}(\alpha(h))$.
+\item a source map $\mathrm{src}\colon H \to V$ that is constant on $\sigma$-orbits ($\mathrm{src}(\sigma(h)) = \mathrm{src}(h)$ for all $h \in H$) and induces a \emph{bijection} between the $\sigma$-orbits $H/\langle\sigma\rangle$ and $V$ (i.e., $\mathrm{src}$ is surjective onto $V$, and $\mathrm{src}(h_1) = \mathrm{src}(h_2) \iff \exists k \in \N,\, \sigma^k(h_1) = h_2$), inducing target $\mathrm{dst}(h) := \mathrm{src}(\alpha(h))$.
 \end{enumerate}
 The \emph{face permutation} is the bijection $\phi := \sigma \circ \alpha\colon H \to H$ (with inverse $\phi^{-1} = \alpha \circ \sigma^{-1}$). Its disjoint orbits $H / \langle\phi\rangle$ are the \emph{face cycles} of $M$.
 \end{definition}
@@ -184,12 +184,13 @@ Because $M$ is a connected orientable rotation system, the Euler--Poincar\'e ide
 \end{remark}
 
 \subsection{Oriented holonomies and gauge transformations}
+\label{sec:holonomy}
 
-Fix a reference orientation on each undirected edge $e \in E$ by selecting one of its two half-edges as positive ($s(e) := \mathrm{src}(h_e^+)$, $t(e) := \mathrm{dst}(h_e^+)$) and its twin $\alpha(h_e^+)$ as negative. For any group $G$, an edge configuration $U \in G^E$, and an oriented walk $w = [(e_1, \epsilon_1), \dots, (e_m, \epsilon_m)]$ with $\epsilon_i \in \{\pm 1\}$ satisfying consecutive endpoint matching, the \emph{ordered holonomy} is
+Fix a reference orientation on each undirected edge $e \in E$ by selecting one of its two half-edges as positive ($s(e) := \mathrm{src}(h_e^+)$, $t(e) := \mathrm{dst}(h_e^+)$) and its twin $\alpha(h_e^+)$ as negative; whenever a non-bridge exterior edge $e_\partial \in E_{\mathrm{ext}}$ is selected, we fix its canonical reference orientation so that $h_{e_\partial}^+$ is the unique half-edge of $e_\partial$ belonging to $f_{\mathrm{ext}}$. For any group $G$, an edge configuration $U \in G^E$, and an oriented walk $w = [(e_1, \epsilon_1), \dots, (e_m, \epsilon_m)]$ with $\epsilon_i \in \{\pm 1\}$ satisfying consecutive endpoint matching, the \emph{ordered holonomy} is
 \[
 H(w, U) := U_{e_1}^{\epsilon_1} U_{e_2}^{\epsilon_2} \cdots U_{e_m}^{\epsilon_m} \in G.
 \]
-For each bounded face $f \in F$, choosing a starting half-edge in the cycle $f$ (with basepoint vertex $v_f$) yields its closed boundary word $w_f$ and face holonomy $H_f(U) := H(w_f, U)$. Likewise, traversing the exterior cycle $f_{\mathrm{ext}}$ (oriented so that the retained edge $e_\partial$ is traversed positively) starting at basepoint $v_0 \in V$ defines the complete exterior boundary word $\partial P$ and holonomy $\Hbdry(U) := H(\partial P, U)$.
+For each bounded face $f \in F$, choosing a starting half-edge in the $\phi$-cycle $f$ (with basepoint vertex $v_f$) yields its closed boundary word $w_f$ and face holonomy $H_f(U) := H(w_f, U)$. Likewise, choosing a distinguished starting half-edge $h_0 \in f_{\mathrm{ext}}$ (with basepoint vertex $v_0 := \mathrm{src}(h_0)$) and following the $\phi$-cycle of $f_{\mathrm{ext}}$ once around defines the complete exterior boundary word $\partial P$ and holonomy $\Hbdry(U) := H(\partial P, U)$. (Because $h_{e_\partial}^+ \in f_{\mathrm{ext}}$, the cycle $\partial P$ traverses $e_\partial$ once positively, whereas the bounded face $f_0$ traversed along $\phi$ traverses the twin half-edge $\alpha(h_{e_\partial}^+)$ once negatively.)
 
 A \emph{vertex gauge transformation} $q \in G^V$ acts on $U \in G^E$ by
 \begin{equation}
@@ -253,7 +254,7 @@ Define the irreducible characters $\chi_n\colon \SU \to \R$ ($n \in \N$, dimensi
 \chi_n(g) := U_n\!\left(\tfrac{1}{2}\Tr g\right),
 \qquad U_0(x) = 1,\quad U_1(x) = 2x,\quad U_{n+2}(x) = 2x U_{n+1}(x) - U_n(x).
 \end{equation}
-For $x = \cos\theta$ with $\theta \in (0,\pi)$, $U_n(\cos\theta) = \sin((n+1)\theta)/\sin\theta$, while at the endpoints $x = \pm 1$ the polynomial recursion yields $U_n(1) = n+1$ and $U_n(-1) = (-1)^n (n+1)$ with no division by $\sin\theta$ (mechanized in Lean~4.36.0 as \texttt{chebU\_at\_one} and \texttt{chebU\_at\_neg\_one}). By~\eqref{eq:weyl_semicircle}, $\{\chi_n\}_{n \ge 0}$ is orthonormal in $L^2(\SU, dg)$:
+For $x = \cos\theta$ with $\theta \in (0,\pi)$, $U_n(\cos\theta) = \sin((n+1)\theta)/\sin\theta$, while at the endpoints $x = \pm 1$ the polynomial recursion yields $U_n(1) = n+1$ and $U_n(-1) = (-1)^n (n+1)$ with no division by $\sin\theta$, together with the Clebsch--Gordan recursion $2x U_{n+1}(x) = U_{n+2}(x) + U_n(x)$ (all three mechanized in Lean~4.36.0 as \code{chebU_at_one}, \code{chebU_at_neg_one}, and \code{chebU_clebsch_gordan}). By~\eqref{eq:weyl_semicircle}, $\{\chi_n\}_{n \ge 0}$ is orthonormal in $L^2(\SU, dg)$:
 \begin{equation}
 \label{eq:char_ortho}
 \int_{\SU} \chi_n(g)\chi_m(g)\,dg = \frac{2}{\pi}\int_0^\pi \sin((n+1)\theta)\sin((m+1)\theta)\,d\theta = \delta_{nm}.
@@ -269,7 +270,7 @@ For every $m \in \N$ and all $a, b \in \SU$,
 \end{theorem}
 
 \begin{proof}
-By conjugacy invariance of Haar measure, diagonalize $a \sim \operatorname{diag}(e^{i\alpha}, e^{-i\alpha})$ and $b \sim \operatorname{diag}(e^{i\beta}, e^{-i\beta})$ with $\alpha, \beta \in [0,\pi]$, so $x := \tfrac{1}{2}\Tr a = \cos\alpha$ and $y := \tfrac{1}{2}\Tr b = \cos\beta$. Writing $k = \begin{pmatrix} p & q \\ -\bar{q} & \bar{p} \end{pmatrix} \in \SU$ with $u = |p|^2 \in [0,1]$ and $|q|^2 = 1-u$, direct matrix multiplication gives
+Diagonalize $a = u_a D_\alpha u_a^{-1}$ and $b = u_b D_\beta u_b^{-1}$ with $D_\alpha = \operatorname{diag}(e^{i\alpha}, e^{-i\alpha})$, $D_\beta = \operatorname{diag}(e^{i\beta}, e^{-i\beta})$, $\alpha, \beta \in [0,\pi]$, and $u_a, u_b \in \SU$, so $x := \tfrac{1}{2}\Tr a = \cos\alpha$ and $y := \tfrac{1}{2}\Tr b = \cos\beta$. By cyclicity of the trace, $\Tr(k a k^{-1} b) = \Tr((u_b^{-1} k u_a) D_\alpha (u_b^{-1} k u_a)^{-1} D_\beta)$; changing variables $k \mapsto u_b k u_a^{-1}$ (which preserves bi-invariant Haar measure $dk$) reduces the integral to $a = D_\alpha$ and $b = D_\beta$. Writing $k = \begin{pmatrix} p & q \\ -\bar{q} & \bar{p} \end{pmatrix} \in \SU$ with $u = |p|^2 \in [0,1]$ and $|q|^2 = 1-u$, direct matrix multiplication gives
 \[
 k a k^{-1} = \begin{pmatrix} u e^{i\alpha} + (1-u)e^{-i\alpha} & p q (e^{-i\alpha} - e^{i\alpha}) \\ \bar{p}\bar{q}(e^{-i\alpha} - e^{i\alpha}) & (1-u)e^{i\alpha} + u e^{-i\alpha} \end{pmatrix},
 \]
@@ -309,7 +310,7 @@ For all $n, m \in \N$ and every $g \in \SU$,
 \end{theorem}
 
 \begin{proof}
-Since $\chi_n$ is a class function and $dx$ is bi-invariant, for any $k \in \SU$ we replace $x \mapsto k x^{-1} k^{-1}$ (using $\chi_n(x^{-1}) = \chi_n(x)$) and integrate over $k \in \SU$ by Fubini's theorem:
+Since $\chi_n$ is a class function and Haar measure $dx$ on the compact group $\SU$ is both bi-invariant and inversion-invariant ($d(x^{-1}) = dx$), for any $k \in \SU$ we change variables $x \mapsto k x^{-1} k^{-1}$ (using $\chi_n(x^{-1}) = \chi_n(x)$) and integrate over $k \in \SU$ by Fubini's theorem:
 \begin{align*}
 (\chi_n * \chi_m)(g)
 &= \int_{\SU} \chi_n(x) \left(\int_{\SU} \chi_m(k x k^{-1} g)\,dk\right) dx \\
@@ -414,25 +415,26 @@ is a spanning tree of the primal graph $G(M) = (V, E)$ of cardinality $|T| = |V|
 \end{theorem}
 
 \begin{proof}
-For~(i), because $|F| \ge 1$ and $f_{\mathrm{ext}} \ne \emptyset$, the set of half-edges in bounded faces and $f_{\mathrm{ext}}$ partition $H$ into two nonempty sets. Since $G(M)$ is connected, some edge must have one half-edge in a bounded face $f_0 \in F$ and its twin in $f_{\mathrm{ext}}$ (otherwise the vertices incident to $f_{\mathrm{ext}}$ and to $F$ would be disconnected, because $\sigma$-orbits at a shared vertex contain adjacent half-edges in both sets, forcing a half-edge $h \in f_{\mathrm{ext}}$ with $\sigma(h) \notin f_{\mathrm{ext}}$, hence $\phi(\alpha(h)) \notin f_{\mathrm{ext}}$, so $\alpha(h) \notin f_{\mathrm{ext}}$). Thus a non-bridge exterior edge $e_\partial$ exists; since $G^*_{\mathrm{int}}(P)$ is finite and connected, it admits a spanning tree $S$ with $|S| = |F| - 1$.
+For~(i), because $|F| \ge 1$ and $f_{\mathrm{ext}} \ne \emptyset$, the half-edges in bounded faces and in $f_{\mathrm{ext}}$ partition $H$ into two nonempty sets. Since $G(M)$ is connected and $\mathrm{src}$ induces a bijection $H/\langle\sigma\rangle \simeq V$ (Definition~\ref{def:comb_map}(c)), some vertex $v \in V$ has incident half-edges in both sets, and all half-edges with source $v$ form a \emph{single} $\sigma$-orbit. Hence that $\sigma$-orbit contains a half-edge $h' \in f_{\mathrm{ext}}$ with $\sigma(h') \notin f_{\mathrm{ext}}$; putting $h := \alpha(h')$ gives $\phi(h) = \sigma(\alpha(h)) = \sigma(h') \notin f_{\mathrm{ext}}$, so $h \notin f_{\mathrm{ext}}$ while $\alpha(h) = h' \in f_{\mathrm{ext}}$. Thus $e_\partial := \{h, \alpha(h)\}$ is a non-bridge exterior edge; since $G^*_{\mathrm{int}}(P)$ is finite and connected, it admits a spanning tree $S$ with $|S| = |F| - 1$.
 
-For~(ii), observe that $T_{\mathrm{full}}^* := S \sqcup \{e_\partial\}$ has $|F|$ edges and connects all $|F| + 1$ faces ($F$ via $S$, and $f_{\mathrm{ext}}$ to $f_0$ via $e_\partial$), so $T_{\mathrm{full}}^*$ is a spanning tree of the full dual graph. Delete the $|F|$ edges of $T_{\mathrm{full}}^*$ from $M$ one by one in any order via standard ribbon edge deletion: when deleting $e = \{h, \alpha(h)\}$ from a rotation system $(H, V, \alpha, \sigma, \mathrm{src})$, restrict to $H' := H \setminus \{h, \alpha(h)\}$ and splice out $h$ and $\alpha(h)$ from their vertex cycles ($\sigma'(x) := \sigma(x)$ unless $\sigma(x) \in \{h, \alpha(h)\}$, in which case jump to the first iterate of $\sigma$ outside $\{h, \alpha(h)\}$). At each step:
+For~(ii), observe first the boundary case $|E| = 1$: by (D1) and (D4), $|F| = 1$ and $|V| = 1$ (a single self-loop separating one bounded face from $f_{\mathrm{ext}}$), so $S = \emptyset$ and $T = E \setminus \{e_\partial\} = \emptyset$ is immediately the unique spanning tree on the $1$-vertex graph $V$ ($|T| = 0 = |V| - 1$). Assume now $|E| \ge 2$, so $|T| = |E| - |F| = |V| - 1 \ge 1$ and every intermediate map after deleting up to $|F|$ edges retains nonempty $H'$. Because $T_{\mathrm{full}}^* := S \sqcup \{e_\partial\}$ has $|F|$ edges and connects all $|F| + 1$ faces ($F$ via $S$, and $f_{\mathrm{ext}}$ to $f_0$ via $e_\partial$), $T_{\mathrm{full}}^*$ is a spanning tree of the full dual graph. Delete the $|F|$ edges of $T_{\mathrm{full}}^*$ from $M$ one by one in any order via standard ribbon edge deletion: when deleting $e = \{h, \alpha(h)\}$ from a rotation system $(H, V, \alpha, \sigma, \mathrm{src})$, restrict to $H' := H \setminus \{h, \alpha(h)\}$ and splice out $h$ and $\alpha(h)$ from their vertex cycles ($\sigma'(x) := \sigma(x)$ unless $\sigma(x) \in \{h, \alpha(h)\}$, in which case jump to the first iterate of $\sigma$ outside $\{h, \alpha(h)\}$). At each step:
 \begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
-\item The deleted edge $e \in T_{\mathrm{full}}^*$ connects two distinct faces of the current contracted dual tree, so $h$ and $\alpha(h)$ lie in \emph{distinct} cycles of the current face permutation $\phi$.
+\item The deleted edge $e \in T_{\mathrm{full}}^*$ connects two distinct faces of the current contracted dual tree, so $h$ and $\alpha(h)$ lie in \emph{distinct} cycles of the current face permutation $\phi$ (in particular neither $\mathrm{src}(h)$ nor $\mathrm{src}(\alpha(h))$ can have degree $1$, nor can $e$ be the sole remaining edge since $|T| \ge 1$, so $H' \ne \emptyset$ and the vertex-orbit bijection $H'/\langle\sigma'\rangle \simeq V$ is preserved).
 \item By Lemma~\ref{lem:bridge_same_face}, $e$ is \emph{not} a bridge of the current primal graph; hence deleting $e$ preserves primal connectedness and leaves $|V|$ unchanged while decreasing $|E|$ by $1$.
 \item Splicing out $\{h, \alpha(h)\}$ merges the two distinct $\phi$-cycles containing $h$ and $\alpha(h)$ into a single cycle (the boundary of the merged face), decreasing $F_{\mathrm{tot}}$ by $1$ and contracting $e$ in the dual graph, so the remaining edges of $T_{\mathrm{full}}^*$ remain a spanning tree of the new dual graph.
 \end{enumerate}
 After all $|F|$ deletions, the remaining graph $(V, T)$ is connected and has $|T| = |E| - |F| = |V| - 1$ edges by the Euler disk relation~\eqref{eq:euler_disk}. A connected graph on $|V|$ vertices with $|V| - 1$ edges is a spanning tree. Finally, since $S \subseteq E_{\mathrm{int}}$ contains no exterior edge, every edge of $f_{\mathrm{ext}}$ other than $e_\partial$ lies in $E \setminus (S \sqcup \{e_\partial\}) = T$.
 \end{proof}
 
-\begin{proposition}[Sharpness of the Euler disk and non-bridge hypotheses]
+\begin{proposition}[Sharpness of the Euler disk, non-bridge, and vertex-orbit hypotheses]
 \label{prop:sharpness}
-Both hypotheses in Theorem~\ref{thm:tree_cotree} are sharp:
+All three structural hypotheses in Definition~\ref{def:comb_map} and Theorem~\ref{thm:tree_cotree} are sharp:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
 \item \emph{(Failure of $V - E + F_{\mathrm{tot}} = 2$)} The genus-$1$ torus rotation system $(H=4, V=1, E=2)$ with $\alpha = (0\,1)(2\,3)$ and $\sigma = (0\,2\,1\,3)$ is a valid connected combinatorial map with a single $4$-cycle $\phi = (0\,3\,1\,2)$, giving $F_{\mathrm{tot}} = 1$ and $V - E + F_{\mathrm{tot}} = 0 \ne 2$.
 \item \emph{(Failure of non-bridge $e_\partial$)} The dangling-bridge disk $(H=8, V=4, E=4, F=1)$ obtained by attaching edge $e_3 = \{6, 7\}$ from vertex $0$ to leaf vertex $3$ onto the exterior of triangle $(0,1,2)$ satisfies $V - E + F = 4 - 4 + 1 = 1$, yet $\phi(6) = 7 = \alpha(6)$ (both half-edges lie in $f_{\mathrm{ext}}$) and deleting $e_3$ disconnects vertex $3$ from $\{0,1,2\}$.
+\item \emph{(Failure of vertex-orbit bijection $H/\langle\sigma\rangle \simeq V$)} Take $H = \{0,\dots,7\}$, $V = \{0,1,2\}$, $\alpha = (0\,1)(2\,3)(4\,5)(6\,7)$, $\sigma = (0\,5)(1\,2)(3\,4)(6)(7)$, and $\mathrm{src}(\{0,5,6\})=0$, $\mathrm{src}(\{1,2,7\})=1$, $\mathrm{src}(\{3,4\})=2$. Its face cycles are $f_0 = (0,2,4)$, $f_1 = (1,5,3)$, and $f_{\mathrm{ext}} = (6,7)$, satisfying $|V| - |E| + |F| = 3 - 4 + 2 = 1$ and primal/bounded-dual connectedness, yet $H/\langle\sigma\rangle$ has $5 \ne 3 = |V|$ orbits (pinching a disconnected bridge $\{6,7\}$ onto vertices $0,1$ of a $2$-face sphere). Consequently it has zero non-bridge exterior edges, $Z_P = K_{t_0+t_1}(\id) > 1$, and $\Eop_P[W_n(\Hbdry)] = 1 \ne e^{-c_n(t_0+t_1)}$.
 \end{enumerate}
-Both counterexamples are kernel-checked in Lean~4.36.0 (\code{sharpness_counterexamples_certified}) and verified in \code{src/exact_verify.py}.
+All three counterexamples are kernel-checked in Lean~4.36.0 (\code{sharpness_counterexamples_certified}) and verified in \code{src/exact_verify.py}.
 \end{proposition}
 
 \subsection{Explicit boundary-conditioned gauge chart \texorpdfstring{$\Phi_{B_P}$}{Phi\_BP} and its inverse}
@@ -540,7 +542,7 @@ A_P(g) = \int_{\SU^S} \prod_{f \in F} K_{t_f}\!\Big(H_f\!\big(\Ugf(x, g)\big)\Bi
 \end{equation}
 Let $f_0 \in F$ denote the unique bounded face incident to the retained exterior edge $e_\partial$. We evaluate~\eqref{eq:chord_integral} by induction on $|F| \ge 1$, tracking the invariant that in the reduced disk cellulation with dual spanning tree $S$ on $F$ faces, every edge outside $S \sqcup \{e_\partial\}$ has value $\id$ under $\Ugf$:
 
-\emph{Base case ($|F| = 1$, so $S = \emptyset$ and $F = \{f_0\}$):} Every edge in the boundary cycle of $f_0$ except $e_\partial$ belongs to $T$ and evaluates to $\id$ under $\Ugf$, while the twin half-edge of $e_\partial$ traverses $e_\partial$ in the opposite direction to $\partial P$ (giving $g^{-1}$). Hence $H_{f_0}(\Ugf(g)) = g^{-1}$, and since $K_{t_{f_0}}(g^{-1}) = K_{t_{f_0}}(g)$, we obtain $A_P(g) = K_{t_{f_0}}(g) = K_{T_P}(g)$.
+\emph{Base case ($|F| = 1$, so $S = \emptyset$ and $F = \{f_0\}$):} Every edge in the boundary cycle of $f_0$ except $e_\partial$ belongs to $T$ and evaluates to $\id$ under $\Ugf$, while by our canonical reference orientation ($h_{e_\partial}^+ \in f_{\mathrm{ext}}$, Section~\ref{sec:holonomy}) the bounded face $f_0$ traversed along $\phi$ traverses the twin half-edge $\alpha(h_{e_\partial}^+)$ negatively, giving $H_{f_0}(\Ugf(g)) = g^{-1}$ (or $g$ if $f_0$ is traversed in reverse). Since $K_{t_{f_0}}(g^{-1}) = K_{t_{f_0}}(g)$, we obtain $A_P(g) = K_{t_{f_0}}(g) = K_{T_P}(g)$.
 
 \emph{Inductive step ($|F| \ge 2$):} Because $S$ is a tree on $|F| \ge 2$ vertices, it possesses at least two leaves; choose a leaf face $f_\ell \in F \setminus \{f_0\}$. Let $e_\ell \in S$ be the unique dual-tree edge incident to $f_\ell$, connecting $f_\ell$ to its unique neighbor face $f_p \in F \setminus \{f_\ell\}$. Observe that:
 \begin{itemize}[leftmargin=1.8em]
@@ -601,7 +603,7 @@ Peeling leaf $f_0$ over $x_0$ and then $f_1$ over $x_1$ yields $A_{P_{\mathrm{3s
 \label{fig:heat_wilson}
 \end{figure}
 
-Table~\ref{tab:disks} summarizes all five certified disks and two sharpness counterexamples audited in our verification suite. In addition, as a finite non-abelian sanity check of the unreduced integral~\eqref{eq:unreduced_def} with zero gauge fixing, \texttt{src/exact\_verify.py} sums directly over all $|Q_8|^3 = 512$ edge configurations of the quaternion subgroup $Q_8 \subset \SU$ on the triangle $(3,3,1)$ using exact symbolic irrep weights, verifying $Z_{Q_8} = 1$, exact fibre conditioning $A_{Q_8}(g) = K_{Q_8}(g)$ for all $8$ group elements, and exact $2$-dimensional character expectation $\Eop_{Q_8}[W_{\mathrm{2D}}(\Hbdry)] = w_{\mathrm{2D}}$.
+Table~\ref{tab:disks} summarizes all five certified disks and three sharpness counterexamples audited in our verification suite. In addition, as a finite non-abelian sanity check of the unreduced integral~\eqref{eq:unreduced_def} with zero gauge fixing, \code{src/exact_verify.py} defines the character-expanded kernel $K_{Q_8}(g) := \sum_{\rho \in \widehat{Q}_8} d_\rho w_\rho \chi_\rho(g)$ on the $8$-element quaternion subgroup $Q_8 \subset \SU$ (four $1$-dimensional irreps with $w_0 = 1$, symbolic $w_1, w_2, w_3$, and the defining $2$-dimensional irrep with normalized character $W_{\mathrm{2D}}(g) := \tfrac{1}{2}\Tr(g)$ and symbolic weight $w_{\mathrm{2D}}$) and sums directly over all $|Q_8|^3 = 512$ edge configurations on the triangle $(3,3,1)$, verifying $Z_{Q_8} = 1$, exact fibre conditioning $A_{Q_8}(g) = K_{Q_8}(g)$ for all $8$ elements $g \in Q_8$, and exact expectation $\Eop_{Q_8}[W_{\mathrm{2D}}(\Hbdry)] = w_{\mathrm{2D}}$.
 
 \begin{table}[t]
 \centering
@@ -614,10 +616,11 @@ Triangle $P_\triangle$ & $(3, 3, 1)$ & $1$ & $K_1$ & $2$ & $1$ & $3/3$ & \checkm
 Three-spoke $P_{\mathrm{3sp}}$ & $(4, 6, 3)$ & $1$ & $\Kgraph$ & $3$ & $3$ & $9/9$ & \checkmark \\
 Four-spoke wheel $P_{\mathrm{4sp}}$ & $(5, 8, 4)$ & $1$ & $C_4$ & $4$ & $4$ & $16/16$ & \checkmark \\
 $2 \times 2$ square grid & $(9, 12, 4)$ & $1$ & $C_4$ & $8$ & $4$ & $32/32$ & SymPy \\
-Five-face mixed disk & $(6, 10, 5)$ & $1$ & $C_4 + e$ & $5$ & $4$ & $20/20$ & SymPy \\
+Five-face mixed disk & $(6, 10, 5)$ & $1$ & $C_4$ + pendant & $5$ & $4$ & $20/20$ & SymPy \\
 \midrule
 Torus counterexample & $(1, 2, 0^*)$ & $0^{\dagger}$ & $g=1$ & --- & --- & $F_{\mathrm{tot}}=1$ & \checkmark \\
 Bridge counterexample & $(4, 4, 1)$ & $1$ & $K_1$ & $3$ & $1$ & $1$ bridge fails & \checkmark \\
+Pinched counterexample & $(3, 4, 2)$ & $1$ & $K_2$ & --- & --- & $5\,\sigma$-orbits $\ne 3$ & \checkmark \\
 \bottomrule
 \end{tabular}
 \caption{Certified finite combinatorial disk witnesses and sharpness counterexamples. Across all five disk cellulations, all $80/80$ pairs $(S, e_\partial)$ yield valid primal spanning trees $T = E \setminus (S \sqcup \{e_\partial\})$. ($^\dagger$For the closed torus map, $V - E + F_{\mathrm{tot}} = 1 - 2 + 1 = 0 \ne 2$.)}
@@ -627,7 +630,7 @@ Bridge counterexample & $(4, 4, 1)$ & $1$ & $K_1$ & $3$ & $1$ & $1$ bridge fails
 \section{Machine Verification, Reproducibility, and Trust Boundary}
 \label{sec:verification}
 
-All formalization, exact symbolic verification, plotting, and continuous-integration artifacts reside in a single public MIT-licensed repository~\cite{eriksson2026repo} tagged \texttt{v1.0.0} and are archived alongside this manuscript at \url{https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/}.
+All formalization, exact symbolic verification, plotting, and continuous-integration artifacts reside in a single public MIT-licensed repository~\cite{eriksson2026repo} tagged \texttt{v1.0.1} and are archived alongside this manuscript at \url{https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/}.
 
 \subsection{Standalone zero-Mathlib Lean 4.36.0 audit}
 

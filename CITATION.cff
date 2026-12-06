@@ -13,7 +13,7 @@ identifiers:
     description: "Canonical AIRR record (ARR-2026-2PB36YR0B89WSB71, v2)"
 repository-code: "https://github.com/lluiseriksson/exact-2d-su2-wilson-evaluation-v2"
 url: "https://airr.science/papers/ARR-2026-2PB36YR0B89WSB71/"
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-12-06"
 license: MIT
 keywords:

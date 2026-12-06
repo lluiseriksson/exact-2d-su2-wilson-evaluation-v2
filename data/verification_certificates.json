@@ -121,6 +121,8 @@
       "V": 1,
       "E": 2,
       "F_tot": 1,
+      "num_sigma_orbits": 1,
+      "vertex_orbit_bijection": true,
       "euler_closed": 0,
       "cycles": [
         [
@@ -142,6 +144,31 @@
       "num_ext_bridges": 1,
       "bridges_disconnect_primal": true,
       "tree_cotree_pairs_all_valid": 3
+    },
+    "counterexample_pinched": {
+      "name": "counterexample_pinched_3_4_2",
+      "V": 3,
+      "E": 4,
+      "F_tot": 3,
+      "num_sigma_orbits": 5,
+      "vertex_orbit_bijection": false,
+      "euler_closed": 2,
+      "cycles": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          5,
+          3
+        ],
+        [
+          6,
+          7
+        ]
+      ]
     }
   },
   "finite_group_and_symbolic_chart": {

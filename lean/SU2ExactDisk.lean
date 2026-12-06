@@ -594,6 +594,12 @@ theorem distinct_faces_not_bridge {H V : Nat} (M : CombMap H V) (h : Fin H)
   obtain ⟨k, hk⟩ := bridge_same_face M inV1 h h_src h_dst h_unique
   exact h_distinct k hk
 
+/-- Vertex-orbit bijection predicate: src induces a bijection H/<sigma> <-> V
+    (each vertex has a single nonempty cyclic rotation orbit of incident half-edges). -/
+def VertexOrbitBijection {H V : Nat} (M : CombMap H V) : Prop :=
+  (∀ v : Fin V, ∃ h : Fin H, M.src h = v) ∧
+  (∀ h1 h2 : Fin H, M.src h1 = M.src h2 → ∃ k : Nat, iter M.sigma k h1 = h2)
+
 end CombMap
 
 /-! ## Part IV: Chebyshev Character Algebra, Casimir Modes, and Schedule Area Invariance -/
@@ -1091,17 +1097,51 @@ def bridgeCombMap : CombMap 8 4 where
   sigma_right_inv := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
   src_sigma := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
 
+def pinchedCombMap : CombMap 8 3 where
+  alpha := fun | ⟨0, _⟩ => 1 | ⟨1, _⟩ => 0 | ⟨2, _⟩ => 3 | ⟨3, _⟩ => 2
+               | ⟨4, _⟩ => 5 | ⟨5, _⟩ => 4 | ⟨6, _⟩ => 7 | ⟨7, _⟩ => 6
+  sigma := fun | ⟨0, _⟩ => 5 | ⟨5, _⟩ => 0 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 1
+               | ⟨3, _⟩ => 4 | ⟨4, _⟩ => 3 | ⟨6, _⟩ => 6 | ⟨7, _⟩ => 7
+  sigmaInv := fun | ⟨0, _⟩ => 5 | ⟨5, _⟩ => 0 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 1
+                  | ⟨3, _⟩ => 4 | ⟨4, _⟩ => 3 | ⟨6, _⟩ => 6 | ⟨7, _⟩ => 7
+  src := fun | ⟨0, _⟩ => 0 | ⟨5, _⟩ => 0 | ⟨6, _⟩ => 0
+             | ⟨1, _⟩ => 1 | ⟨2, _⟩ => 1 | ⟨7, _⟩ => 1
+             | ⟨3, _⟩ => 2 | ⟨4, _⟩ => 2
+  alpha_involution := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
+  alpha_no_fixed := fin_forall_8
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  sigma_left_inv := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
+  sigma_right_inv := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
+  src_sigma := fin_forall_8 rfl rfl rfl rfl rfl rfl rfl rfl
+
+theorem pinched_not_vertex_orbit_bijection : ¬ CombMap.VertexOrbitBijection pinchedCombMap := by
+  intro ⟨_, horb⟩
+  have hsrc : pinchedCombMap.src 6 = pinchedCombMap.src 0 := rfl
+  obtain ⟨k, hk⟩ := horb 6 0 hsrc
+  have hfix : ∀ m : Nat, CombMap.iter pinchedCombMap.sigma m 6 = 6 := by
+    intro m
+    induction m with
+    | zero => rfl
+    | succ m ih => simp only [CombMap.iter, ih]; rfl
+  rw [hfix k] at hk
+  exact (by decide : (6 : Fin 8) ≠ 0) hk
+
 /-- Theorem 18: Sharpness witnesses:
     (a) Genus-1 torus map (V=1,E=2,F_tot=1) has one 4-cycle and V - E + F_tot = 0 != 2;
     (b) Dangling-bridge disk (V=4,E=4,F=1) satisfies V - E + F = 1, yet edge {6,7} is a bridge
-        with both half-edges in the same exterior cycle (phi(6) = 7 = alpha(6)). -/
+        with both half-edges in the same exterior cycle (phi(6) = 7 = alpha(6));
+    (c) Pinched 4-edge rotation system (H=8,V=3,E=4) satisfies V - E + F = 1 with detached
+        exterior cycle (6,7), violating VertexOrbitBijection (src(6)=src(0) in distinct sigma-orbits). -/
 theorem sharpness_counterexamples_certified :
     ((1 : Int) - 2 + 1 = 0) ∧
     torusCombMap.phi 0 = 3 ∧ torusCombMap.phi 3 = 1 ∧
     torusCombMap.phi 1 = 2 ∧ torusCombMap.phi 2 = 0 ∧
     ((4 : Int) - 4 + 1 = 1) ∧
     bridgeCombMap.phi 6 = bridgeCombMap.alpha 6 ∧
-    bridgeCombMap.phi 1 = 5 ∧ bridgeCombMap.phi 5 = 3 ∧ bridgeCombMap.phi 3 = 1 :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    bridgeCombMap.phi 1 = 5 ∧ bridgeCombMap.phi 5 = 3 ∧ bridgeCombMap.phi 3 = 1 ∧
+    ((3 : Int) - 4 + 2 = 1) ∧
+    pinchedCombMap.phi 6 = 7 ∧ pinchedCombMap.phi 7 = 6 ∧
+    ¬ CombMap.VertexOrbitBijection pinchedCombMap :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, pinched_not_vertex_orbit_bijection⟩
 
 end SU2ExactDisk

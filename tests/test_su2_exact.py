@@ -47,6 +47,8 @@ def test_combinatorial_disks_and_tree_cotree_duality() -> None:
     assert disks["five_face_bicircular_6_10_5"]["tree_cotree_pairs_all_valid"] > 0
     assert res["counterexample_torus"]["euler_closed"] == 0
     assert res["counterexample_bridge"]["num_ext_bridges"] == 1
+    assert res["counterexample_pinched"]["num_sigma_orbits"] == 5
+    assert res["counterexample_pinched"]["vertex_orbit_bijection"] is False
 
 
 def test_q8_unreduced_integral_and_symbolic_chart() -> None:
